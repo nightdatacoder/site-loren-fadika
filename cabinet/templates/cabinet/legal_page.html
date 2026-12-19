@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with kicker="Informations" titre=page.title %}
+<section class="conteneur py-14 lg:py-20">
+  <div class="riche lecture mx-auto text-[16px]">{{ page.corps|richtext }}</div>
+</section>
+{% endblock %}

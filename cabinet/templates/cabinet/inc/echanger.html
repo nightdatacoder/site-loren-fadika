@@ -1,0 +1,20 @@
+{% load wagtailcore_tags cabinet_tags %}{# Bloc final « Contact » #}
+{% with reglages=settings.cabinet.CabinetSettings %}{% formulaire_contact as fc %}
+<section id="echanger" class="section scroll-mt-24 border-t border-border">
+  <div class="conteneur grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">
+      <p class="titre-pale !text-[clamp(36px,5.4vw,76px)] !text-accent">Contact</p>
+      <h2 class="titre-m mt-6 max-w-[22ch]">{{ titre|default:"Parlons de votre besoin ou de votre situation" }}</h2>
+      <p class="lecture texte-doux mt-5">{{ texte|default:"Ayant à cœur de rendre le droit accessible, le premier échange entre vous et moi ne donne lieu à aucune facturation." }}</p>
+      <ul class="mt-8 space-y-1.5">
+        <li><a class="lien break-all" href="mailto:{{ reglages.email }}">{{ reglages.email }}</a></li>
+        <li><a class="lien" href="tel:+33{{ reglages.telephone|cut:' '|slice:'1:' }}">{{ reglages.telephone }}</a></li>
+      </ul>
+      <a class="btn btn-vin mt-8" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      {% if fc %}{% include "cabinet/inc/formulaire.html" with page_form=fc.page form=fc.form %}{% endif %}
+    </div>
+  </div>
+</section>
+{% endwith %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags cabinet_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with titre=page.title accroche=page.accroche %}
+
+{% if page.sous_pages %}
+{# ---------- Portail : la galerie des univers ---------- #}
+<section class="fond-nuit py-20 lg:py-28" data-galerie>
+  <div class="conteneur">
+    {% if page.titre_sous_pages %}<p class="kicker mb-10 !text-rose">{{ page.titre_sous_pages }}</p>{% endif %}
+    {% include "cabinet/inc/grille_vignettes.html" with pages=page.sous_pages numeros=True %}
+  </div>
+  <div class="curseur-galerie" aria-hidden="true" data-curseur>Découvrir</div>
+</section>
+{% else %}
+{# ---------- Univers / expertise : comme une page projet ---------- #}
+{# Plan large façon cinéma, puis les interventions #}
+{% if page.photo %}<div class="conteneur">{% include "cabinet/inc/plan_large.html" with img=page.photo %}</div>{% endif %}
+<section class="conteneur pt-10 lg:pt-14">
+  <div class="flex flex-wrap items-center gap-3">
+    {% if page.ancres %}<nav class="flex flex-wrap gap-2" aria-label="Sur cette page">{% for a, t in page.ancres %}<a class="pastille" href="#{{ a }}">{{ t }}</a>{% endfor %}</nav>{% endif %}
+    <a class="btn btn-vin sm:ml-auto" href="{{ settings.cabinet.CabinetSettings.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a>
+  </div>
+</section>
+<div class="conteneur pb-10">
+  {% for block in page.contenu %}
+    {% if block.block_type == "interventions" %}{% include_block block %}
+    {% else %}<div class="riche lecture texte-doux border-t border-border py-12 text-[16px]">{% include_block block %}</div>{% endif %}
+  {% endfor %}
+</div>
+{% if page.lies %}
+<section class="fond-nuit py-20 lg:py-28" data-galerie>
+  <div class="conteneur">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5">
+      <h2 class="titre-l text-white">Univers voisins</h2>
+      <a class="lien sur-nuit" href="{% pageurl page.parent_domaine %}">Tous les univers</a>
+    </div>
+    {% include "cabinet/inc/grille_vignettes.html" with pages=page.lies %}
+  </div>
+  <div class="curseur-galerie" aria-hidden="true" data-curseur>Découvrir</div>
+</section>
+{% endif %}
+{% endif %}
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with kicker="Actualités" titre=page.title accroche=page.accroche %}
+<section class="conteneur py-14 lg:py-20">
+  {% if une or categorie %}
+  <nav aria-label="Rubriques" class="flex flex-wrap gap-x-6 gap-y-1 text-[14px] font-medium justify-center">
+    <a href="{% pageurl page %}" class="flex min-h-11 items-center {% if not categorie %}text-accent{% else %}hover:text-accent{% endif %}" {% if not categorie %}aria-current="page"{% endif %}>Toutes</a>
+    {% for c in categories %}<a href="?categorie={{ c|urlencode }}" class="flex min-h-11 items-center {% if categorie == c %}text-accent{% else %}hover:text-accent{% endif %}" {% if categorie == c %}aria-current="page"{% endif %}>{{ c }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% if une %}
+  <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    {% with art=une %}<div class="md:col-span-2 lg:col-span-2">{% include "cabinet/inc/carte_article.html" %}</div>{% endwith %}
+    {% for art in articles %}<div>{% include "cabinet/inc/carte_article.html" %}</div>{% endfor %}
+  </div>
+  {% else %}
+  <p class="titre-m mx-auto max-w-[28ch] text-center text-muted">{% if categorie %}Aucune publication dans cette rubrique pour le moment.{% else %}Les premières publications seront bientôt en ligne.{% endif %}</p>
+  {% endif %}
+</section>
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

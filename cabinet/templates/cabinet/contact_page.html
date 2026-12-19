@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+{% with reglages=settings.cabinet.CabinetSettings %}
+{% include "cabinet/inc/entete.html" with titre=page.accroche accroche=page.intro %}
+<section class="conteneur">
+  <div class="grid gap-12 pb-16 lg:grid-cols-12 lg:gap-8 lg:pb-24">
+    <div class="lg:col-span-5">
+      <dl>
+        <div class="border-t border-border py-5"><dt class="kicker">Rendez-vous</dt><dd class="mt-3"><a class="btn btn-vin" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous en ligne</a></dd></div>
+        <div class="border-t border-border py-5"><dt class="kicker">E-mail</dt><dd class="mt-2"><a class="lien text-[17px]" href="mailto:{{ reglages.email }}">{{ reglages.email }}</a></dd></div>
+        <div class="border-t border-border py-5"><dt class="kicker">{% if reglages.whatsapp_actif %}Téléphone et WhatsApp{% else %}Téléphone{% endif %}</dt><dd class="mt-2 flex flex-wrap items-center gap-x-6 gap-y-4"><a class="lien text-[17px]" href="tel:+33{{ reglages.telephone|cut:' '|slice:'1:' }}">{{ reglages.telephone }}</a>{% if reglages.whatsapp_actif %}<a class="btn btn-contour" href="https://wa.me/{{ reglages.whatsapp }}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>{% endif %}</dd></div>
+        <div class="border-y border-border py-5"><dt class="kicker">Bureaux</dt><dd class="mt-2 whitespace-pre-line">{{ reglages.adresse }}</dd>{% if reglages.zone %}<dd class="mt-1 text-muted">{{ reglages.zone }}</dd>{% endif %}</div>
+      </dl>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      {% include "cabinet/inc/formulaire.html" with page_form=page form=form %}
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

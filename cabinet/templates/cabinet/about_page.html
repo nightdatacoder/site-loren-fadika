@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags cabinet_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with titre=page.accroche %}
+
+{# Portrait et introduction #}
+<section class="conteneur pb-20 lg:pb-32">
+  <div class="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
+    {% if page.photo %}<div class="lg:col-span-5">{% include "cabinet/inc/froisse.html" with img=page.photo prioritaire=True tailles="(min-width: 1024px) 40vw, 92vw" %}</div>{% endif %}
+    <div class="lg:col-span-6 lg:col-start-7">
+      {% if page.introduction %}<div class="manifeste-court">{{ page.introduction|richtext }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+{# Le trait d'union : texte sur la gauche, sur fond sombre #}
+<section class="fond-nuit py-20 lg:py-32">
+  <div class="conteneur grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <h2 class="titre-xl text-white lg:col-span-6">{{ page.titre_creation }}</h2>
+    <div class="riche sur-fonce text-[17px] lg:col-span-5 lg:col-start-8 lg:pt-3">{{ page.texte_creation|richtext }}</div>
+  </div>
+</section>
+
+{# La double formation, avec une seconde photo #}
+<section class="py-20 lg:py-32">
+  <div class="conteneur grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5 lg:order-2 lg:col-start-8">{% if page.photo_parcours %}{% include "cabinet/inc/froisse.html" with img=page.photo_parcours %}{% endif %}</div>
+    <div class="lg:col-span-6 lg:order-1">
+      <h2 class="titre-xl">{{ page.titre_formation }}</h2>
+      <div class="riche texte-doux mt-8 text-[17px]">{{ page.texte_formation|richtext }}</div>
+    </div>
+  </div>
+</section>
+
+{% if page.valeurs.all %}
+<section class="fond-vin-profond py-20 lg:py-32">
+  <div class="conteneur">
+    <p class="kicker mb-10 !text-rose">{{ page.titre_valeurs }}</p>
+    <ul class="maitres-mots">
+      {% for v in page.valeurs.all %}
+      <li class="maitre-mot" data-mot><span class="maitre-mot-num">{{ forloop.counter|stringformat:"02d" }}</span><span class="maitre-mot-titre">{{ v.titre }}</span><span class="maitre-mot-texte">{{ v.texte }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

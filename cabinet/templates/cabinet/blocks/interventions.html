@@ -1,0 +1,15 @@
+<section {% if value.ancre %}id="{{ value.ancre }}"{% endif %} class="scroll-mt-28 border-t border-border py-14 lg:py-20">
+  <div class="grid gap-x-8 gap-y-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <h2 class="titre-m">{% if value.titre %}{{ value.titre }}{% else %}{{ value.intitule }}{% endif %}</h2>
+      {% if value.accroche %}<p class="texte-doux mt-4 text-[16px]">{{ value.accroche }}</p>{% endif %}
+      {% if value.pour_qui %}<p class="mt-6 text-[14.5px] leading-relaxed"><strong class="font-bold">Pour qui :</strong> {% for q in value.pour_qui %}{{ q|capfirst }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </div>
+    <div class="lg:col-span-7 lg:col-start-6">
+      {% if value.titre %}<h3 class="titre-s">{{ value.intitule }}</h3>{% else %}<h3 class="sr-only">{{ value.intitule }}</h3>{% endif %}
+      <ul class="liste-domaines {% if value.titre %}mt-5{% endif %}">
+        {% for it in value.items %}<li class="text-[16px] leading-snug">{{ it }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

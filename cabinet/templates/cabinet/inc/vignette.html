@@ -1,0 +1,12 @@
+{% load wagtailcore_tags wagtailimages_tags %}{# Vignette de galerie : photo noir et blanc, titre posé dessus, couleur au survol #}
+<a href="{% pageurl p %}" class="vignette" data-vignette>
+  <span class="vignette-cadre" data-reveal>
+    {% if p.photo %}{% image p.photo fill-900x1100-c50 format-webp as im %}{% image p.photo fill-500x611-c50 format-webp as ip %}
+    <img class="vignette-img" src="{{ im.url }}" srcset="{{ ip.url }} 500w, {{ im.url }} 900w" sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 92vw" width="900" height="1100" loading="lazy" alt="" data-parallax>
+    {% endif %}
+    <span class="vignette-voile" aria-hidden="true"></span>
+    {% if numero %}<span class="vignette-num">{{ numero|stringformat:"02d" }}</span>{% endif %}
+    <span class="vignette-titre{% if p.title|length > 28 %} vignette-titre-long{% endif %}"><span class="vignette-ligne">{{ p.title }}</span><span class="vignette-ligne vignette-ligne-2" aria-hidden="true">{{ p.title }}</span></span>
+    {% if p.phrase %}<span class="vignette-phrase">{{ p.phrase }}</span>{% endif %}
+  </span>
+</a>

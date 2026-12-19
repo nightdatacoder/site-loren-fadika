@@ -1,0 +1,22 @@
+{% load wagtailcore_tags %}{# Formulaire de contact, partagé par l'accueil et la page Contact #}
+<form action="{% pageurl page_form %}" method="post" class=" bg-section p-6 sm:p-10" novalidate data-envoi>
+  <p class="etiquette !text-[22px]">Écrivez-moi</p>
+  {% csrf_token %}
+  <div aria-live="polite">
+    {% if form.errors %}<p class="mt-4 border border-accent bg-white p-4 text-[15px]">Le formulaire comporte une erreur. Merci de vérifier les champs indiqués.</p>{% endif %}
+  </div>
+  <div class="hidden" aria-hidden="true"><label>Site web <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+  <div class="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+    {% for field in form %}
+    <div class="{% if field.field.widget.input_type == 'email' or field.field.widget.input_type == None %}sm:col-span-2{% endif %}">
+      <label for="{{ field.id_for_label }}" class="block text-[13.5px] font-medium">{{ field.label }}{% if field.field.required %} <span class="text-accent" aria-hidden="true">*</span>{% else %} <span class="text-muted">(facultatif)</span>{% endif %}</label>
+      {% if field.help_text %}<p id="{{ field.id_for_label }}-aide" class="mt-1 text-[14px] text-muted">{{ field.help_text }}</p>{% endif %}
+      <div class="mt-2">{{ field }}</div>
+      {% if field.errors %}<p id="{{ field.id_for_label }}-erreur" class="mt-1.5 text-[14px] text-accent">{{ field.errors|join:" " }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if page_form.mention_formulaire %}<p class="mt-6 text-[14px] text-muted">{{ page_form.mention_formulaire }}</p>{% endif %}
+  <p class="mt-2 text-[14px] text-muted"><span class="text-accent" aria-hidden="true">*</span> Champ obligatoire</p>
+  <button type="submit" class="btn btn-sombre mt-8 w-full sm:w-auto">Envoyer ma demande</button>
+</form>

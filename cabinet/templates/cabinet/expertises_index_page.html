@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags cabinet_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with titre=page.title accroche=page.accroche %}
+<section class="fond-nuit py-20 lg:py-28" data-galerie>
+  <div class="conteneur">
+    {% for f in page.familles %}{% if f.sous_pages %}
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5">
+      <h2 class="titre-l text-white"><a class="hover:text-rose" href="{% pageurl f %}">{{ f.title }}</a></h2>
+      {% if f.specific.accroche %}<p class="kicker !text-rose">{{ f.specific.accroche }}</p>{% endif %}
+    </div>
+    {% include "cabinet/inc/grille_vignettes.html" with pages=f.sous_pages numeros=True %}
+    {% endif %}{% endfor %}
+    <div class="mb-12 mt-24 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5 lg:mt-32">
+      <h2 class="titre-l text-white">Autres domaines</h2>
+    </div>
+    <ul class="grille-vignettes">{% for f in page.familles %}{% if not f.sous_pages %}<li>{% include "cabinet/inc/vignette.html" with p=f.specific %}</li>{% endif %}{% endfor %}</ul>
+  </div>
+  <div class="curseur-galerie" aria-hidden="true" data-curseur>Découvrir</div>
+</section>
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

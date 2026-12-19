@@ -1,0 +1,11 @@
+{% load wagtailcore_tags %}{# En-tête commun des pages intérieures : fil, grand titre qui monte ligne par ligne, accroche à droite #}
+<section class="entete conteneur">
+  {% include "cabinet/inc/fil.html" %}
+  <div class="entete-grille{% if titre|length > 26 %} entete-grille-long{% endif %}">
+    <h1 class="entete-titre{% if titre|length > 26 %} entete-titre-long{% endif %}" data-titre-ligne>{{ titre }}</h1>
+    {% if accroche or riche %}<div class="entete-texte">
+      {% if accroche %}<p class="entete-accroche">{{ accroche }}</p>{% endif %}
+      {% if riche %}<div class="riche texte-doux mt-5 text-[16px]">{{ riche|richtext }}</div>{% endif %}
+    </div>{% endif %}
+  </div>
+</section>

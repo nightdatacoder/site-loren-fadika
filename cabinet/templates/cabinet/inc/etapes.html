@@ -1,0 +1,14 @@
+{# Étapes numérotées sur une frise : méthode, maîtres-mots, modalités d'honoraires #}
+<div class="relative">
+  <div class="absolute left-0 right-0 top-0 hidden h-px bg-ink/50 lg:block" data-anim="trait" aria-hidden="true"></div>
+  <ol class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    {% for e in etapes %}{% with x=e.value|default:e %}
+    <li class="relative border-t border-ink/30 pt-8 lg:border-0 lg:pt-12" data-anim="monte" style="--delai: {{ forloop.counter0 }}50ms">
+      <span class="point-filet -top-[3px] left-0 hidden lg:block" aria-hidden="true"></span>
+      <span class="numero block" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+      <h3 class="titre-s mt-6">{{ x.titre }}</h3>
+      <p class="texte-doux mt-3">{{ x.texte }}</p>
+    </li>
+    {% endwith %}{% endfor %}
+  </ol>
+</div>

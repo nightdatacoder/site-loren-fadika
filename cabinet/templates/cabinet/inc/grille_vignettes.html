@@ -1,0 +1,2 @@
+{# Grille commune de vignettes (photo noir et blanc, titre posé dessus), sur fond sombre #}
+<ul class="grille-vignettes">{% for p in pages %}<li>{% if numeros %}{% include "cabinet/inc/vignette.html" with p=p.specific numero=forloop.counter %}{% else %}{% include "cabinet/inc/vignette.html" with p=p.specific %}{% endif %}</li>{% endfor %}</ul>

@@ -1,0 +1,7 @@
+{% load wagtailimages_tags %}{# Portrait art-directed : recadrage mobile et desktop, source 2x #}
+{% image img fill-560x700-c70 format-webp as m1 %}{% image img fill-1120x1400-c70 format-webp as m2 %}
+{% image img fill-720x900-c50 format-webp as d1 %}{% image img fill-1440x1800-c50 format-webp as d2 %}
+<picture>
+  <source media="(max-width: 639px)" srcset="{{ m1.url }} 1x, {{ m2.url }} 2x">
+  <img src="{{ d1.url }}" srcset="{{ d1.url }} 1x, {{ d2.url }} 2x" width="720" height="900" alt="{{ img.title }}" class="aspect-[4/5] w-full object-cover {{ classes }}" {% if prioritaire %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+</picture>

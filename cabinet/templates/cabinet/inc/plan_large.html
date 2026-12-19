@@ -1,0 +1,5 @@
+{% load wagtailimages_tags %}{# Plan large 21:9 façon cinéma, qui se dévoile une fois #}
+<figure class="plan-large" data-plan>
+  {% image img fill-2100x900-c50 format-webp as im %}{% image img fill-900x620-c50 format-webp as ip %}
+  <img src="{{ im.url }}" srcset="{{ ip.url }} 900w, {{ im.url }} 2100w" sizes="(min-width: 1320px) 1190px, 92vw" width="2100" height="900" fetchpriority="high" alt="{{ img.title }}" data-plan-img>
+</figure>

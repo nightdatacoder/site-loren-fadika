@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+<section class="conteneur py-20 lg:py-32">
+  <div role="status" class="max-w-3xl">
+    <h1 class="titre-pale !text-[clamp(36px,6vw,80px)]">Message envoyé</h1>
+    <div class="riche mt-6 texte-doux text-[17px]">{{ page.merci|richtext }}</div>
+    <a class="lien mt-10 inline-block" href="/">Retour à l'accueil</a>
+  </div>
+</section>
+{% endblock %}

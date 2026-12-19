@@ -1,0 +1,5 @@
+{% load wagtailimages_tags %}{# Photo nette, dévoilée au défilement (data-reveal) #}
+<div class="image-revele {{ classe }}" data-reveal>
+{% image img fill-1100x1375-c50 format-webp as im %}{% image img fill-600x750-c50 format-webp as ip %}
+<img src="{{ im.url }}" srcset="{{ ip.url }} 600w, {{ im.url }} 1100w" sizes="{{ tailles|default:'(min-width: 1024px) 40vw, 90vw' }}" width="1100" height="1375" {% if prioritaire %}fetchpriority="high"{% else %}loading="lazy"{% endif %} alt="{{ img.title }}" data-parallax>
+</div>

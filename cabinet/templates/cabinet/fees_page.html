@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+{% include "cabinet/inc/entete.html" with titre=page.title riche=page.intro %}
+<section class="fond-vin-profond py-20 lg:py-28">
+  <div class="conteneur">
+    <p class="kicker mb-10 !text-rose">{{ page.titre_modalites }}</p>
+    <ul class="maitres-mots">
+      {% for m in page.modalites.all %}
+      <li class="maitre-mot" data-mot>
+        <span class="maitre-mot-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <span class="maitre-mot-titre">{{ m.titre }}</span>
+        <span class="maitre-mot-texte">{{ m.texte }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="btn mt-14 bg-white text-accent-dark hover:bg-rose" href="{{ settings.cabinet.CabinetSettings.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a>
+  </div>
+</section>
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

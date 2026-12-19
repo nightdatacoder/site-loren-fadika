@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+{% block og_type %}article{% endblock %}
+{% block content %}
+<article>
+  <header class="conteneur">
+    <div class="pt-8 lg:pt-10">{% include "cabinet/inc/fil.html" %}</div>
+    <div class="max-w-[960px] pb-12 pt-10 lg:pb-16 lg:pt-16">
+      <p class="kicker">{% if page.categorie %}{{ page.categorie }} · {% endif %}<time datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|date:"j F Y" }}</time></p>
+      <h1 class="titre-xl mt-6">{{ page.title }}</h1>
+      <p class="mt-6 text-[14px] text-muted">Par {{ page.auteur }}{% if page.mise_a_jour %} · mis à jour le <time datetime="{{ page.mise_a_jour|date:'Y-m-d' }}">{{ page.mise_a_jour|date:"j F Y" }}</time>{% endif %}</p>
+    </div>
+    <div class="border-t border-border"></div>
+  </header>
+  {% if page.image %}
+  <div class="conteneur mt-10"><div class="overflow-hidden">{% image page.image fill-1440x810 format-webp as im %}<img src="{{ im.url }}" width="1440" height="810" alt="{{ page.image.title }}" class="aspect-video w-full object-cover" fetchpriority="high"></div></div>
+  {% endif %}
+  <div class="conteneur py-12 lg:py-20">
+    <div class="mx-auto max-w-[720px]">
+      {% if page.chapo %}<p class="titre-m mb-12">{{ page.chapo }}</p>{% endif %}
+      <div class="text-[17px]">{% for block in page.corps %}{% include_block block %}{% endfor %}</div>
+      {% if page.sources %}
+      <aside class="mt-12 border-t border-border pt-6">
+        <h2 class="kicker">Sources</h2>
+        <div class="riche mt-3 text-[15px] text-muted">{{ page.sources|richtext }}</div>
+      </aside>
+      {% endif %}
+      {% if page.expertise %}<a class="lien mt-10 inline-block" href="{% pageurl page.expertise %}">{{ page.expertise.title }}</a>{% endif %}
+    </div>
+  </div>
+</article>
+{% if page.associes %}
+<section class="conteneur pb-16">
+  <div class="flex items-center gap-6"><p class="kicker shrink-0">Autres publications</p><span class="h-px flex-1 bg-border" aria-hidden="true"></span></div>
+  <div class="mt-10 grid gap-12 md:grid-cols-3 lg:gap-8">{% for art in page.associes %}<div>{% include "cabinet/inc/carte_article.html" %}</div>{% endfor %}</div>
+</section>
+{% endif %}
+{% include "cabinet/inc/echanger.html" %}
+{% endblock %}

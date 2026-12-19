@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags cabinet_tags %}
+{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ settings.cabinet.CabinetSettings.nom }}{% endif %}{% endblock %}
+
+{% block content %}
+{% with reglages=settings.cabinet.CabinetSettings %}
+
+{# ------------------------------------------------ Premier écran : le générique (bandes de cinéma, photo plein cadre, nom en générique ; au défilement, l'image se range à droite) #}
+<section class="generique" data-generique>
+  <div class="generique-pin" data-pin>
+    <div class="generique-scene" data-scene>
+      {% if page.photo %}
+      <figure class="generique-photo" data-gphoto>
+        {% image page.photo fill-2000x1100-c0 format-webp as ph %}{% image page.photo fill-900x1500-c40 format-webp as pm %}
+        <picture>
+          <source media="(max-width: 1023px)" srcset="{{ pm.url }}">
+          <img src="{{ ph.url }}" width="2000" height="1100" fetchpriority="high" alt="{{ page.photo.title }}" data-gimg>
+        </picture>
+      </figure>
+      {% endif %}
+      <div class="generique-voile" data-voile aria-hidden="true"></div>
+      <div class="generique-bande generique-bande-haut" data-bande aria-hidden="true"></div>
+      <div class="generique-bande generique-bande-bas" data-bande aria-hidden="true"></div>
+      <div class="generique-credits" data-credits>
+        <p class="credits-petit" data-credit>{{ reglages.titre_pro }}</p>
+        <p class="credits-nom" data-credit aria-hidden="true">{{ reglages.nom }}</p>
+        <p class="credits-accroche" data-credit>{{ page.accroche }}</p>
+      </div>
+      <a href="#manifeste" class="generique-defiler" data-credit>Défiler</a>
+    </div>
+    <div class="generique-final" data-final>
+      <div class="hero-texte" data-hero-texte>
+        <h1 class="nom-hero">{% for mot in reglages.nom.split %}<span class="block">{{ mot }}</span>{% endfor %}</h1>
+        <div class="mentions-hero mt-10 lg:mt-10">
+          <p class="mention-hero">{{ reglages.titre_pro }}</p>
+          <p class="mention-hero">{{ page.mention_hero }}</p>
+        </div>
+        <p class="phrase-hero hero-phrase mt-10 max-w-[26ch] lg:mt-12">{{ page.accroche }}</p>
+        {% if reglages.calendly %}<p class="hero-cta mt-8 lg:mt-10"><a class="btn btn-vin" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a></p>{% endif %}
+        {% if page.photo %}{% image page.photo max-900x1200 format-webp as pmob %}<figure class="hero-mobile-photo lg:hidden"><img src="{{ pmob.url }}" width="{{ pmob.width }}" height="{{ pmob.height }}" fetchpriority="high" alt="{{ page.photo.title }}"></figure>{% endif %}
+      </div>
+      {# Cadre photo avec bulles d'information (faits tirés de son document uniquement) #}
+      <div class="hero-cadre" data-cadre>
+        <span class="hero-fond" aria-hidden="true"></span>
+        {% if page.photo %}{% image page.photo max-1000x1300 format-webp as pc %}<img class="hero-cadre-img" data-cadre-img src="{{ pc.url }}" width="{{ pc.width }}" height="{{ pc.height }}" loading="lazy" alt="">{% endif %}
+        <div class="bulle bulle-1" data-bulle><div class="bulle-corps"><span class="bulle-carre" aria-hidden="true"></span><p class="bulle-titre">Premier échange</p><p class="bulle-texte">Sans facturation</p></div></div>
+        <div class="bulle bulle-2" data-bulle><div class="bulle-corps"><p class="bulle-titre">Bureaux à Paris</p><p class="bulle-texte">Présence régulière<br>en Côte d'Ivoire</p></div></div>
+        <div class="bulle bulle-3" data-bulle><div class="bulle-corps"><p class="bulle-titre">Propriété intellectuelle</p><p class="bulle-texte">Cinéma · Musique · Mode · Influence</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------ Bandeau : grands textes noirs qui défilent #}
+<div class="bandeau" aria-hidden="true">
+  <div class="bandeau-piste" data-bandeau>{% for n in "12" %}{% for m in page.mots_defile %}<span>{{ m }}</span><span class="bandeau-etoile">–</span>{% endfor %}{% endfor %}</div>
+</div>
+
+{# ------------------------------------------------ Manifeste sur fond blanc, avec de petites images glissées dans la phrase #}
+{% with a=page.page_apropos %}
+<section id="manifeste" class="scroll-mt-20 py-24 lg:py-36">
+  <div class="conteneur">
+    <p class="kicker mb-8 !text-accent">{{ page.apropos_titre|default:"Qui suis-je ?" }}</p>
+    <p class="manifeste !text-accent-dark" data-remplir data-incruster>{{ page.apropos_intro }}</p>
+    <span class="hidden" data-incrustes aria-hidden="true">
+      {% for b in page.domaines %}{% if forloop.first %}{% for s in b.value.specific.sous_pages|slice:":3" %}{% if s.specific.photo %}{% image s.specific.photo fill-320x200-c50 format-webp as ic %}<img class="incruste" src="{{ ic.url }}" width="320" height="200" alt="">{% endif %}{% endfor %}{% endif %}{% endfor %}
+    </span>
+    <div class="mt-16 grid items-start gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
+      {% if page.photo_parcours %}<div class="lg:col-span-7">
+        <div class="overflow-hidden" data-reveal>{% image page.photo_parcours fill-1200x760-c40 format-webp as pp %}<img src="{{ pp.url }}" width="1200" height="760" loading="lazy" alt="{{ page.photo_parcours.title }}" class="aspect-[30/19] w-full scale-110 object-cover" data-parallax></div>
+      </div>{% endif %}
+      {% if page.apropos_texte %}<div class="riche riche-grand lg:col-span-5 lg:col-start-8">{{ page.apropos_texte|richtext }}{% if a %}<p><a class="btn btn-vin mt-2" href="{% pageurl a %}">Découvrir mon parcours</a></p>{% endif %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endwith %}
+
+{# ------------------------------------------------ Galerie des expertises : photos noir et blanc, texte par-dessus #}
+{% if page.domaines %}
+<section id="expertises" class="fond-nuit scroll-mt-20 py-24 lg:py-36" data-galerie>
+  <div class="conteneur">
+    <div class="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5 lg:mb-20">
+      <h2 class="titre-xl text-white">Expertises</h2>
+      
+    </div>
+    <ul class="galerie">
+      {% for b in page.domaines %}{% with d=b.value.specific %}
+        {% if forloop.first %}{% for s in d.sous_pages %}<li>{% include "cabinet/inc/vignette.html" with p=s.specific numero=forloop.counter %}</li>{% endfor %}
+        {% else %}<li>{% include "cabinet/inc/vignette.html" with p=d %}</li>{% endif %}
+      {% endwith %}{% endfor %}
+    </ul>
+  </div>
+  <div class="curseur-galerie" aria-hidden="true" data-curseur>Découvrir</div>
+</section>
+{% endif %}
+
+{# ------------------------------------------------ Portrait : photo entière, pas seulement le visage #}
+{% if page.photo_citation %}
+<section class="py-24 lg:py-36">
+  <div class="conteneur grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">{% include "cabinet/inc/froisse.html" with img=page.photo_citation %}</div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <p class="titre-l" data-remplir>Ayant à cœur de rendre le droit accessible, le premier échange entre vous et moi ne donne lieu à aucune facturation.</p>
+      <a class="btn btn-vin mt-10" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ------------------------------------------------ Ses maîtres-mots (texte de son document), sur lie-de-vin profond #}
+{% with a=page.page_apropos %}{% if a and a.specific.valeurs.all %}
+<section class="fond-vin-profond py-24 lg:py-36">
+  <div class="conteneur">
+    <p class="kicker mb-10 !text-rose">{{ a.specific.titre_valeurs }}</p>
+    <ul class="maitres-mots">
+      {% for v in a.specific.valeurs.all %}
+      <li class="maitre-mot" data-mot>
+        <span class="maitre-mot-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <span class="maitre-mot-titre">{{ v.titre }}</span>
+        <span class="maitre-mot-texte">{{ v.texte }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}{% endwith %}
+
+{# ------------------------------------------------ Méthode : bandes de couleur qui s'empilent, dessin au trait à gauche (Open Doodles, Pablo Stanley, CC0) #}
+{% if page.methode %}{% page_par_type "FeesPage" as honoraires %}
+<section class="py-24 lg:py-36">
+  <div class="conteneur">
+  <h2 class="titre-xl mb-14 lg:mb-20">{{ page.methode_titre }}</h2>
+  <ol class="pile" data-pile>
+    {% for e in page.methode %}
+    <li class="pile-carte" style="--i: {{ forloop.counter0 }}">
+      <div class="pile-dessin" data-dessin>{% if forloop.counter == 1 %}{% include "cabinet/dessins/etape-1.svg" %}{% elif forloop.counter == 2 %}{% include "cabinet/dessins/etape-2.svg" %}{% elif forloop.counter == 3 %}{% include "cabinet/dessins/etape-3.svg" %}{% else %}{% include "cabinet/dessins/etape-4.svg" %}{% endif %}</div>
+      <div class="pile-texte">
+        <span class="pile-num">{{ forloop.counter|stringformat:"02d" }}</span>
+        <h3 class="pile-titre">{{ e.value.titre }}</h3>
+        <p class="mt-5 max-w-[44ch] text-[16px] leading-relaxed lg:text-[18px]">{{ e.value.texte }}</p>
+        {% if honoraires %}<a class="btn btn-clair mt-8" href="{% pageurl honoraires %}">En savoir plus</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  </div>
+</section>
+{% endif %}
+
+{# ------------------------------------------------ Actualités #}
+{% if page.articles %}{% page_par_type "NewsIndexPage" as actus %}
+<section class="section">
+  <div class="conteneur">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="titre-xl">Actualités</h2>
+      {% if actus %}<a class="lien" href="{% pageurl actus %}">Toutes les actualités</a>{% endif %}
+    </div>
+    <div class="mt-12 grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {% for art in page.articles|slice:":3" %}{% include "cabinet/inc/carte_article.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "cabinet/inc/echanger.html" with titre=page.contact_titre texte=page.contact_texte %}
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load wagtailcore_tags wagtailimages_tags %}{# Carte du catalogue : photo nette, numéro, titre, phrase #}
+<a href="{% pageurl p %}" class="carte group" data-carte>
+  <span class="carte-cadre" data-reveal>
+    {% if p.photo %}{% image p.photo fill-800x1000-c50 format-webp as im %}{% image p.photo fill-480x600-c50 format-webp as ip %}
+    <img class="carte-img" src="{{ im.url }}" srcset="{{ ip.url }} 480w, {{ im.url }} 800w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" width="800" height="1000" loading="lazy" alt="" data-parallax>
+    {% endif %}
+    <span class="carte-voile" aria-hidden="true"><span class="carte-cta">Découvrir</span></span>
+  </span>
+  <span class="carte-pied">
+    {% if numero %}<span class="carte-num">{{ numero|stringformat:"02d" }}</span>{% endif %}
+    <span class="carte-titre">{{ p.title }}</span>
+  </span>
+  {% if p.phrase %}<span class="carte-phrase">{{ p.phrase }}</span>{% endif %}
+</a>

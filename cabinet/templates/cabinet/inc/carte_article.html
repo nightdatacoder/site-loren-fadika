@@ -1,0 +1,9 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+<a href="{% pageurl art %}" class="group block">
+  <div class="overflow-hidden bg-section">
+    {% if art.image %}{% image art.image fill-800x560 format-webp as im %}<img src="{{ im.url }}" width="800" height="560" loading="lazy" alt="" class="aspect-[10/7] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">{% else %}<div class="aspect-[10/7] w-full"></div>{% endif %}
+  </div>
+  <p class="kicker mt-5">{{ art.date|date:"j F Y" }}{% if art.categorie %} · {{ art.categorie }}{% endif %}</p>
+  <h3 class="titre-s mt-2"><span class="lien-titre">{{ art.title }}</span></h3>
+  {% if art.chapo %}<p class="texte-doux mt-2 line-clamp-3">{{ art.chapo }}</p>{% endif %}
+</a>

@@ -1,0 +1,30 @@
+{% load wagtailcore_tags cabinet_tags %}{# Secteurs en défilement horizontal : piloté par le défilement sur grand écran, glissé au doigt sur mobile #}
+<section class="relative bg-section" {% if pilote %}data-defile{% endif %}>
+  <div class="py-16 sm:py-20 {% if pilote %}lg:py-0 lg:pt-[97px]{% else %}lg:py-24{% endif %}" {% if pilote %}data-defile-collant{% endif %}>
+    <div class="conteneur">
+      <div class="double-filet" data-anim="ligne"></div>
+      <div class="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div class="lg:col-span-7">
+          {% if kicker %}<p class="kicker">{{ kicker }}</p>{% endif %}
+          <h2 class="titre-l mt-5" data-anim="mots">{{ titre }}</h2>
+        </div>
+        <div class="lg:col-span-4 lg:col-start-9">
+          {% if texte %}<p class="texte-doux">{{ texte }}</p>{% endif %}
+          {% if lien %}<a class="lien-fleche mt-4" href="{% pageurl lien %}">{{ lien_texte|default:"Tous les secteurs" }} {% include "cabinet/inc/fleche.html" %}</a>{% endif %}
+        </div>
+      </div>
+      <ul class="defile-piste mt-10 lg:mt-12" {% if pilote %}data-defile-piste{% endif %} aria-label="{{ titre }}">
+        {% for s in secteurs %}
+        <li class="w-[78vw] shrink-0 sm:w-[44vw] lg:w-[29vw] lg:max-w-[440px]">
+          <a href="{% pageurl s %}" class="group block">
+            <span class="flex aspect-[16/11] items-center justify-center bg-white p-8 transition-colors duration-500 group-hover:bg-accent-soft">{% illustration s.illustration "max-h-full w-auto max-w-full" %}</span>
+            <span class="kicker mt-5 block">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="titre-s mt-1 block"><span class="lien-titre">{{ s.title }}</span></span>
+            <span class="texte-doux mt-2 line-clamp-2 lg:line-clamp-3">{{ s.phrase }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

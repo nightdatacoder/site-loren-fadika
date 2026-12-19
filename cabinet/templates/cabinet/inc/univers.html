@@ -1,0 +1,32 @@
+{% load wagtailcore_tags cabinet_tags %}{# Univers créatifs : chaque secteur occupe l'espace à sa manière #}
+{% composer_univers secteurs as rangees %}
+<div class="space-y-20 lg:space-y-32">
+  {% for r in rangees %}
+  <div class="grid gap-x-8 gap-y-20 lg:grid-cols-12">
+    {% for it in r.items %}{% with s=it.page %}
+    <article class="group {{ it.cols }} {{ it.decal }}">
+      <a href="{% pageurl s %}" class="block" tabindex="-1" aria-hidden="true">
+        {% if it.affiche %}
+          <span class="affiche {{ it.format }}">{% illustration s.illustration "" %}</span>
+        {% else %}
+          <span class="affiche flex {{ it.format }} items-center justify-center bg-section p-10">{% illustration s.illustration "max-h-full w-auto" %}</span>
+        {% endif %}
+      </a>
+      {% if r.type == "pano" %}
+      <div class="mt-8 grid gap-4 lg:grid-cols-12 lg:gap-8">
+        <h3 class="titre-l lg:col-span-5"><a href="{% pageurl s %}" class="lien-titre">{{ s.title }}</a></h3>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <p class="texte-doux text-[17px]">{{ s.accroche }}</p>
+          <a class="lien mt-4 inline-block" href="{% pageurl s %}">Découvrir l'univers {{ s.title|lower }}</a>
+        </div>
+      </div>
+      {% else %}
+      <h3 class="titre-m mt-7"><a href="{% pageurl s %}" class="lien-titre">{{ s.title }}</a></h3>
+      <p class="texte-doux mt-3 max-w-[46ch]">{{ s.accroche }}</p>
+      <a class="lien mt-4 inline-block" href="{% pageurl s %}">Découvrir l'univers<span class="sr-only"> {{ s.title }}</span></a>
+      {% endif %}
+    </article>
+    {% endwith %}{% endfor %}
+  </div>
+  {% endfor %}
+</div>

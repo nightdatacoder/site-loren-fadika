@@ -1,0 +1,22 @@
+{% load wagtailcore_tags cabinet_tags %}{# Section lie-de-vin : sa phrase, son portrait, une composition originale #}
+<section class="relative overflow-hidden bg-accent text-white">
+  <div class="conteneur grid gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-32">
+    <div class="flex flex-col justify-between gap-12 lg:col-span-7">
+      <div>
+        <span class="trait trait-blanc"></span>
+        {% if titre %}<h2 class="mt-8 text-[17px] font-medium text-white/80">{{ titre }}</h2>{% endif %}
+        <blockquote class="mt-6">
+          <div class="phrase [&_p+p]:mt-6">{% if riche %}{{ riche|richtext }}{% else %}<p>{{ phrase }}</p>{% endif %}</div>
+          <footer class="mt-8 text-[17px] text-white/80">{{ settings.cabinet.CabinetSettings.nom }}</footer>
+        </blockquote>
+        {% if lien %}<a class="btn btn-blanc mt-10" href="{% pageurl lien %}">{{ lien_texte|default:"Découvrir mon parcours" }}</a>{% endif %}
+      </div>
+      <div class="hidden max-w-[560px] lg:block">{% illustration "parcours" "w-full h-auto" %}</div>
+    </div>
+    {% if img %}
+    <figure class="lg:col-span-4 lg:col-start-9 lg:self-end">
+      {% include "cabinet/inc/portrait.html" with img=img %}
+    </figure>
+    {% endif %}
+  </div>
+</section>

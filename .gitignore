@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+/media/
+/static/
+fadika/settings/local.py
+tailwindcss
+tailwindcss.exe
+.env

@@ -1,0 +1,117 @@
+{% load static wagtailcore_tags wagtailuserbar wagtailimages_tags cabinet_tags %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("lf-rideau")==="1"&&matchMedia("(prefers-reduced-motion: no-preference)").matches){document.documentElement.classList.add("rideau-entree")}sessionStorage.removeItem("lf-rideau")}catch(e){}</script>
+  {% with reglages=settings.cabinet.CabinetSettings %}
+  <title>{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}{% endblock %} | {{ reglages.nom }}, avocate à Paris</title>
+  <meta name="description" content="{% block description %}{% if page.search_description %}{{ page.search_description }}{% else %}{{ reglages.nom }}, {{ reglages.titre_pro }}.{% endif %}{% endblock %}">
+  {% if page %}<link rel="canonical" href="{{ page.full_url }}">{% endif %}
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ reglages.nom }}">
+  <meta property="og:title" content="{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}">
+  {% if page.search_description %}<meta property="og:description" content="{{ page.search_description }}">{% endif %}
+  {% if page.seo_image %}{% image page.seo_image fill-1200x630-c50 format-jpeg as og %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og.url }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/unbounded-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/archivo-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Attorney","name":"{{ reglages.nom|escapejs }}","description":"{{ reglages.titre_pro|escapejs }}","email":"{{ reglages.email|escapejs }}","telephone":"{{ reglages.telephone|escapejs }}","address":{"@type":"PostalAddress","streetAddress":"222 rue du Faubourg Saint-Honoré","postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"},"url":"{{ request.scheme }}://{{ request.get_host }}/"}</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="flex min-h-screen flex-col">
+{% wagtailuserbar %}
+<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus: focus:bg-white focus:px-4 focus:py-2">Aller au contenu</a>
+
+{% menu_principal as menu %}
+<header id="entete" class="sticky top-0 z-40 border-b border-transparent bg-white transition-colors">
+  <div class="conteneur flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
+    <a href="/" class="font-[family-name:var(--font-display)] text-[17px] text-ink transition-colors hover:text-accent lg:text-[19px]" aria-label="{{ reglages.nom }}, accueil">{{ reglages.nom }}</a>
+    <nav class="nav-cadre hidden lg:flex" aria-label="Navigation principale">
+      {% for p in menu %}<a class="nav-lien" href="{% pageurl p %}" {% if page and p.url_path in page.url_path %}aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}
+      <a class="nav-lien underline decoration-ink" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Rendez-vous</a>
+    </nav>
+    <button type="button" id="ouvrir-menu" class="nav-lien min-h-11 lg:hidden" aria-controls="menu-mobile" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<div id="menu-mobile" hidden class="fixed inset-0 z-50 overflow-y-auto bg-white" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="conteneur flex h-[72px] items-center justify-between">
+    <span class="font-[family-name:var(--font-display)] text-[17px]">{{ reglages.nom }}</span>
+    <button type="button" id="fermer-menu" class="nav-lien min-h-11">Fermer</button>
+  </div>
+  <nav class="conteneur pt-8 pb-12" aria-label="Menu">
+    <ul class="space-y-2">
+      <li><a class="block py-1 font-[family-name:var(--font-display)] text-[38px] leading-tight hover:text-accent" href="/">Accueil</a></li>
+      {% for p in menu %}<li><a class="block py-1 font-[family-name:var(--font-display)] text-[38px] leading-tight hover:text-accent" href="{% pageurl p %}">{{ p.title }}</a></li>{% endfor %}
+    </ul>
+    <a href="{{ reglages.calendly }}" class="btn btn-primaire mt-10" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    <ul class="mt-10 space-y-1 text-[15px]">
+      <li><a class="hover:text-accent" href="mailto:{{ reglages.email }}">{{ reglages.email }}</a></li>
+      <li><a class="hover:text-accent" href="tel:+33{{ reglages.telephone|cut:' '|slice:'1:' }}">{{ reglages.telephone }}</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="contenu" class="flex-1 ruban-page">
+<div class="ruban-global" data-ruban aria-hidden="true"><svg class="ruban" focusable="false"><path class="ruban-ombre" d=""/><path class="ruban-trait" d=""/></svg></div>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="pied mt-auto">
+  <div class="conteneur py-16 lg:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-6">
+        <p class="titre-pale !normal-case !text-[clamp(30px,4.4vw,60px)] !text-white">{{ reglages.nom }}</p>
+        <p class="kicker mt-4">{{ reglages.titre_pro }}</p>
+        <a href="{{ reglages.calendly }}" class="btn mt-8 bg-white text-accent-dark hover:bg-rose" target="_blank" rel="noopener">Prendre rendez-vous</a>
+      </div>
+      <div class="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
+        <div>
+          <p class="kicker text-rose">Pages</p>
+          <ul class="mt-4 space-y-1.5">
+            {% for p in menu %}<li><a class="hover:text-accent" href="{% pageurl p %}">{{ p.title }}</a></li>{% endfor %}
+            {% if reglages.instagram %}<li><a class="hover:text-accent" href="{{ reglages.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+            {% if reglages.linkedin %}<li><a class="hover:text-accent" href="{{ reglages.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+          </ul>
+        </div>
+        <div>
+          <p class="kicker text-rose">Contact</p>
+          <ul class="mt-4 space-y-1.5">
+            <li class="whitespace-pre-line">{{ reglages.adresse }}</li>
+            {% if reglages.zone %}<li class="text-[13.5px] text-muted">{{ reglages.zone }}</li>{% endif %}
+            <li><a class="hover:text-accent" href="tel:+33{{ reglages.telephone|cut:' '|slice:'1:' }}">{{ reglages.telephone }}</a></li>
+            <li><a class="break-all hover:text-accent" href="mailto:{{ reglages.email }}">{{ reglages.email }}</a></li>
+            {% if reglages.whatsapp_actif %}<li><a class="hover:text-accent" href="https://wa.me/{{ reglages.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-2 border-t border-white/15 pt-6 text-[12.5px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {% now "Y" %} {{ reglages.nom }}</p>
+      <p class="flex gap-6">
+        {% wagtail_site as site_courant %}{% for p in site_courant.root_page.get_children.live %}{% if p|nom_classe == "LegalPage" %}<a class="flex min-h-9 items-center hover:text-accent" href="{% pageurl p %}">{{ p.title }}</a>{% endif %}{% endfor %}
+      </p>
+    </div>
+  </div>
+</footer>
+{# Barre de rendez-vous propre au mobile #}
+<div class="barre-mobile" data-barre-mobile>
+  <a class="barre-mobile-rdv" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a>
+  {% if reglages.whatsapp_actif %}<a class="barre-mobile-icone" href="https://wa.me/{{ reglages.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% else %}<a class="barre-mobile-icone" href="tel:+33{{ reglages.telephone|cut:' '|slice:'1:' }}">Appeler</a>{% endif %}
+</div>
+{# Rideau des transitions entre les pages et curseur #}
+<div class="rideau" aria-hidden="true" data-rideau><span class="rideau-nom">{{ reglages.nom }}</span></div>
+<div class="curseur" aria-hidden="true" data-curseur-global></div>
+{% endwith %}
+
+<script src="{% static 'js/vendor/gsap.min.js' %}" defer></script>
+<script src="{% static 'js/vendor/ScrollTrigger.min.js' %}" defer></script>
+<script src="{% static 'js/vendor/lenis.min.js' %}" defer></script>
+<script src="{% static 'js/site.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
