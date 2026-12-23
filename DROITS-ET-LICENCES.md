@@ -31,6 +31,10 @@ Vérifié le 19 décembre 2026. Chaque élément du site est listé ici, avec sa
 - tribunal américain avec son inscription → remplacé par une salle d'audience vide ;
 - portrait de mode au visage reconnaissable → remplacé le 19/12/2026 par des vêtements sur un portant (page : unsplash.com/photos/assorted-garments-hanging-on-rack-0g2QhVhC2K8, indiquée « Free to use under the Unsplash License »).
 
+- personne au casque dont la page d'origine n'a pas pu être retrouvée → remplacée le 23/12/2026 (page : unsplash.com/photos/person-wearing-headphones-from-behind-l16OjjNeGYk).
+
+La liste avec le lien de la page d'origine et l'auteur de chaque photo est dans `Images-du-site-provenance-et-licences.pdf`.
+
 Les personnes qui restent sont de dos, en silhouette ou cachées : aucun visage n'est identifiable.
 
 | Univers | Photo | Adresse d'origine |
@@ -43,7 +47,7 @@ Les personnes qui restent sont de dos, en silhouette ou cachées : aucun visage 
 | Spectacle vivant | Silhouettes devant un rideau | https://images.unsplash.com/photo-1503095396549-807759245b35 |
 | Arts graphiques et plastiques | Palette et pinceaux | https://images.unsplash.com/photo-1658301720419-d1c963f7993b |
 | Mode et luxe | Vêtements sur un portant (photographe : Baylee Gramling) | https://images.unsplash.com/photo-1560869713-885c458366be |
-| Représentation d'artistes | Personne de dos, au casque | https://images.unsplash.com/photo-1507246249828-b7a6c99f2ce1 |
+| Représentation d'artistes | Personne de dos au casque (photographe : Georgi Kalaydzhiev) | https://images.unsplash.com/photo-1776779399573-0c19831317df |
 | Presse et droit à l'image | Personne cachée derrière un journal | https://images.unsplash.com/photo-1768595408288-22f8215ba8e9 |
 | Droit pénal | Salle d'audience vide | https://images.unsplash.com/photo-1711003596872-aa68f08a4b8e |
 | Contrats commerciaux | Signature | https://images.unsplash.com/photo-1450101499163-c8848c66ca85 |

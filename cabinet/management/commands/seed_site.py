@@ -328,7 +328,7 @@ PHOTOS_EXPERTISES = [
     ("spectacle-vivant", "spectacle", "Silhouette sur scène (Unsplash)"),
     ("arts-graphiques-plastiques", "arts", "Palette et pinceaux (Unsplash)"),
     ("mode-luxe", "mode", "Vêtements sur un portant (Unsplash)"),
-    ("representation", "representation", "Artiste au casque, en coulisses (Unsplash)"),
+    ("representation", "representation", "Personne de dos au casque (Unsplash)"),
     ("presse-image", "presse", "Homme derrière un journal (Unsplash)"),
     ("droit-penal", "penal", "Salle d'audience vide (Unsplash)"),
     ("contrats-commerciaux", "contrats", "Signature d'un document (Unsplash)"),
