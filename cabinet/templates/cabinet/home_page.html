@@ -2,6 +2,8 @@
 {% load wagtailcore_tags wagtailimages_tags cabinet_tags %}
 {% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ settings.cabinet.CabinetSettings.nom }}{% endif %}{% endblock %}
 
+{% block ruban %}<div class="ruban-global" data-ruban aria-hidden="true"><svg class="ruban" focusable="false"><path class="ruban-ombre" d=""/><path class="ruban-trait" d=""/></svg></div>{% endblock %}
+
 {% block content %}
 {% with reglages=settings.cabinet.CabinetSettings %}
 
