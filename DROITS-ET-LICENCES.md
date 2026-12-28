@@ -39,7 +39,7 @@ Les personnes qui restent sont de dos, en silhouette ou cachées : aucun visage 
 
 | Univers | Photo | Adresse d'origine |
 |---|---|---|
-| Influence & publicité | Anneau lumineux | https://images.unsplash.com/photo-1673196649671-eb09066ad6c1 |
+| Influence & publicité | Tournage de contenu sur trépied (photographe : Ben Iwara) | https://images.unsplash.com/photo-1764013003144-2e367f91c690 |
 | Audiovisuel & cinéma | Clap de tournage | https://images.unsplash.com/photo-1485846234645-a62644f84728 |
 | Musique | Micro de studio | https://images.unsplash.com/photo-1531651008558-ed1740375b39 |
 | Édition littéraire | Pile de livres | https://images.unsplash.com/photo-1519682337058-a94d519337bc |

@@ -4,17 +4,30 @@
 {% include "cabinet/inc/entete.html" with titre=page.title accroche=page.accroche %}
 <section class="fond-nuit py-20 lg:py-28" data-galerie>
   <div class="conteneur">
-    {% for f in page.familles %}{% if f.sous_pages %}
-    <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5">
-      <h2 class="titre-l text-white"><a class="hover:text-rose" href="{% pageurl f %}">{{ f.title }}</a></h2>
-      {% if f.specific.accroche %}<p class="kicker !text-rose">{{ f.specific.accroche }}</p>{% endif %}
+    <div class="border-t border-white/25">
+    {% for f in page.familles %}
+      {% if f.sous_pages %}
+      {# Famille avec sous-catégories : la ligne se déplie au clic #}
+      <details class="secteur" data-secteur>
+        <summary class="secteur-ligne">
+          <span><span class="secteur-titre block">{{ f.title }}</span>{% if f.specific.accroche or f.specific.phrase_carte %}<span class="secteur-accroche block">{% firstof f.specific.accroche f.specific.phrase_carte %}</span>{% endif %}</span>
+          <span class="secteur-signe" aria-hidden="true"></span>
+        </summary>
+        <div class="secteur-corps">
+          {% include "cabinet/inc/grille_vignettes.html" with pages=f.sous_pages numeros=True %}
+          <p class="mt-10"><a class="btn btn-clair" href="{% pageurl f %}">Voir la page {{ f.title|lower }}</a></p>
+        </div>
+      </details>
+      {% else %}
+      <div class="secteur">
+        <a class="secteur-ligne" href="{% pageurl f %}">
+          <span><span class="secteur-titre block">{{ f.title }}</span>{% if f.specific.accroche or f.specific.phrase_carte %}<span class="secteur-accroche block">{% firstof f.specific.accroche f.specific.phrase_carte %}</span>{% endif %}</span>
+          <span class="secteur-fleche" aria-hidden="true"></span>
+        </a>
+      </div>
+      {% endif %}
+    {% endfor %}
     </div>
-    {% include "cabinet/inc/grille_vignettes.html" with pages=f.sous_pages numeros=True %}
-    {% endif %}{% endfor %}
-    <div class="mb-12 mt-24 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5 lg:mt-32">
-      <h2 class="titre-l text-white">Autres domaines</h2>
-    </div>
-    <ul class="grille-vignettes">{% for f in page.familles %}{% if not f.sous_pages %}<li>{% include "cabinet/inc/vignette.html" with p=f.specific %}</li>{% endif %}{% endfor %}</ul>
   </div>
   <div class="curseur-galerie" aria-hidden="true" data-curseur>Découvrir</div>
 </section>

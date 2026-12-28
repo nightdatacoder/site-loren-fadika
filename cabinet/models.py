@@ -209,12 +209,13 @@ class ProfilBlock(blocks.StructBlock):
 
 class HomePage(BasePage):
     mention_hero = models.CharField(
-        "Seconde mention du premier écran", max_length=80, default="France et Afrique de l'Ouest"
+        "Seconde mention du premier écran", max_length=80, blank=True, default="",
+        help_text="Facultatif. Laisser vide pour n'afficher que le titre professionnel, centré."
     )
     bandeau = models.CharField(
         "Mots du bandeau défilant",
         max_length=400,
-        default="Propriété intellectuelle, Influence, Cinéma, Musique, Édition, Marques, Spectacle vivant, Arts, Mode et luxe, Droit de l'image, Contrats",
+        default="Propriété intellectuelle, Influence, Cinéma, Musique, Édition, Marques, Spectacle vivant, Arts, Mode et luxe, Droit de l'image, Droit pénal, Droit du travail, Contrats",
         help_text="Séparés par des virgules.",
     )
     accroche = models.CharField(
@@ -489,7 +490,7 @@ class ContactPage(AbstractEmailForm):
     mention_formulaire = models.TextField(
         "Mention sous le formulaire",
         blank=True,
-        default="Merci de ne pas joindre de document ni de détail sensible à ce premier message : nous en parlerons lors de notre échange.",
+        default="",
     )
 
     content_panels = AbstractEmailForm.content_panels + [

@@ -410,3 +410,22 @@ html.lenis body {
   .js-anim .generique-final { position: absolute; inset: 0; max-width: none; margin: 0; padding: 0 max(64px, calc(50vw - 596px)); opacity: 0; pointer-events: none; z-index: 4; }
 }
 @media (prefers-reduced-motion: reduce) { .rideau, .curseur { display: none; } }
+
+/* Une seule mention sous le nom : centrée */
+.mentions-hero.mentions-hero-seule { display: block !important; text-align: center; }
+
+/* Secteurs d'intervention : une ligne par domaine ; la propriété intellectuelle se déplie au clic */
+.secteur { border-bottom: 1px solid rgb(255 255 255 / .25); }
+.secteur-ligne { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; color: #fff; cursor: pointer; list-style: none; }
+.secteur-ligne::-webkit-details-marker { display: none; }
+.secteur-ligne:hover .secteur-titre, .secteur-ligne:focus-visible .secteur-titre { color: var(--color-rose); }
+.secteur-titre { font-family: var(--font-display); font-size: clamp(26px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.02em; transition: color .2s; }
+.secteur-signe { position: relative; flex: none; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .4); }
+.secteur-signe::before, .secteur-signe::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: #fff; transform: translate(-50%, -50%); transition: transform .3s; }
+.secteur-signe::after { transform: translate(-50%, -50%) rotate(90deg); }
+details[open] > .secteur-ligne .secteur-signe::after { transform: translate(-50%, -50%) rotate(0deg); }
+.secteur-fleche { position: relative; flex: none; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .4); transition: background .2s; }
+.secteur-fleche::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-top: 1.5px solid #fff; border-right: 1.5px solid #fff; transform: translate(-65%, -50%) rotate(45deg); }
+.secteur-ligne:hover .secteur-fleche { background: rgb(255 255 255 / .12); }
+.secteur-corps { padding: 8px 0 48px; }
+.secteur-accroche { color: var(--color-rose); font-size: 15px; margin-top: 6px; font-family: var(--font-sans); }

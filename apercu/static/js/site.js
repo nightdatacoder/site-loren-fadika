@@ -243,7 +243,10 @@ function longueurPourY(zone, y) {
     const mots = texte.split(/\s+/);
     el.setAttribute("aria-label", texte);
     el.textContent = "";
-    const places = [2, Math.round(mots.length * 0.45), Math.round(mots.length * 0.8)];
+    // les images se placent entre deux groupes de mots, jamais au milieu d'une expression
+    const nu = (m) => m.toLowerCase().replace(/[.,;:!?]/g, "");
+    const iMoi = mots.findIndex((m) => nu(m) === "moi");
+    const places = [Math.min(2, mots.length - 1), iMoi > 2 ? iMoi : Math.round(mots.length * 0.5), mots.length - 1];
     mots.forEach((m, i) => {
       const s = document.createElement("span");
       s.className = "mot";

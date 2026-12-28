@@ -320,7 +320,7 @@ DOMAINES = [
 
 PHOTOS_EXPERTISES = [
     ("propriete-intellectuelle", "photo_0274", "Loren Fadika, avocate, bras croisés"),
-    ("influence-publicite", "influence", "Anneau lumineux (Unsplash)"),
+    ("influence-publicite", "influence", "Tournage de contenu sur trépied (Unsplash)"),
     ("audiovisuel-cinema", "audiovisuel", "Clap de tournage (Unsplash)"),
     ("musique", "musique", "Micro de studio d'enregistrement (Unsplash)"),
     ("edition-litteraire", "edition", "Pile de livres (Unsplash)"),
@@ -409,8 +409,6 @@ class Command(BaseCommand):
                     ("etape", {"titre": "Défense", "texte": "Lorsque le contentieux est inévitable, une défense rigoureuse et engagée."}),
                 ],
                 apropos_texte=(
-                    "<p>Ma double formation en droit et en management, économie et production audiovisuelle me permet "
-                    "d'appréhender les projets de mes clients dans toutes leurs dimensions.</p>"
                     "<p>J'accompagne mes clients dans toute la France et en Afrique de l'Ouest, tout particulièrement en Côte d'Ivoire.</p>"
                 ),
                 contact_texte="Ayant à cœur de rendre le droit accessible, le premier échange entre vous et moi ne donne lieu à aucune facturation.",
@@ -466,7 +464,7 @@ class Command(BaseCommand):
 
         # ---- Expertises
         expertises = home.add_child(
-            instance=ExpertisesIndexPage(title="Expertises", slug="expertises", show_in_menus=True)
+            instance=ExpertisesIndexPage(title="Secteurs d'intervention", slug="expertises", show_in_menus=True)
         )
         pi = expertises.add_child(
             instance=DomainPage(

@@ -31,21 +31,17 @@
     <div class="generique-final" data-final>
       <div class="hero-texte" data-hero-texte>
         <h1 class="nom-hero">{% for mot in reglages.nom.split %}<span class="block">{{ mot }}</span>{% endfor %}</h1>
-        <div class="mentions-hero mt-10 lg:mt-10">
+        <div class="mentions-hero{% if not page.mention_hero %} mentions-hero-seule{% endif %} mt-10 lg:mt-10">
           <p class="mention-hero">{{ reglages.titre_pro }}</p>
-          <p class="mention-hero">{{ page.mention_hero }}</p>
+          {% if page.mention_hero %}<p class="mention-hero">{{ page.mention_hero }}</p>{% endif %}
         </div>
         <p class="phrase-hero hero-phrase mt-10 max-w-[26ch] lg:mt-12">{{ page.accroche }}</p>
         {% if reglages.calendly %}<p class="hero-cta mt-8 lg:mt-10"><a class="btn btn-vin" href="{{ reglages.calendly }}" target="_blank" rel="noopener">Prendre rendez-vous</a></p>{% endif %}
         {% if page.photo %}{% image page.photo max-900x1200 format-webp as pmob %}<figure class="hero-mobile-photo lg:hidden"><img src="{{ pmob.url }}" width="{{ pmob.width }}" height="{{ pmob.height }}" fetchpriority="high" alt="{{ page.photo.title }}"></figure>{% endif %}
       </div>
-      {# Cadre photo avec bulles d'information (faits tirés de son document uniquement) #}
       <div class="hero-cadre" data-cadre>
         <span class="hero-fond" aria-hidden="true"></span>
         {% if page.photo %}{% image page.photo max-1000x1300 format-webp as pc %}<img class="hero-cadre-img" data-cadre-img src="{{ pc.url }}" width="{{ pc.width }}" height="{{ pc.height }}" loading="lazy" alt="">{% endif %}
-        <div class="bulle bulle-1" data-bulle><div class="bulle-corps"><span class="bulle-carre" aria-hidden="true"></span><p class="bulle-titre">Premier échange</p><p class="bulle-texte">Sans facturation</p></div></div>
-        <div class="bulle bulle-2" data-bulle><div class="bulle-corps"><p class="bulle-titre">Bureaux à Paris</p><p class="bulle-texte">Présence régulière<br>en Côte d'Ivoire</p></div></div>
-        <div class="bulle bulle-3" data-bulle><div class="bulle-corps"><p class="bulle-titre">Propriété intellectuelle</p><p class="bulle-texte">Cinéma · Musique · Mode · Influence</p></div></div>
       </div>
     </div>
   </div>
@@ -80,7 +76,7 @@
 <section id="expertises" class="fond-nuit scroll-mt-20 py-24 lg:py-36" data-galerie>
   <div class="conteneur">
     <div class="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-white/25 pb-5 lg:mb-20">
-      <h2 class="titre-xl text-white">Expertises</h2>
+      <h2 class="titre-xl text-white">{% page_par_type "ExpertisesIndexPage" as idx %}{% if idx %}{{ idx.title }}{% else %}Secteurs d'intervention{% endif %}</h2>
       
     </div>
     <ul class="galerie">
