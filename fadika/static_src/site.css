@@ -442,3 +442,13 @@ details[open] > .secteur-ligne .secteur-signe::after { transform: translate(-50%
   .generique-final .nom-hero, .generique-final .mentions-hero { align-self: stretch; }
   .generique-final .hero-mobile-photo { align-self: stretch; }
 }
+
+/* Bloc final : appel à prendre rendez-vous */
+.contact-appel { background: var(--color-accent-dark); color: #fff; padding: 36px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.contact-appel-titre { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
+.contact-appel-texte { margin-top: 14px; max-width: 30ch; font-size: 16px; line-height: 1.5; opacity: .9; }
+.contact-appel-btn { margin-top: 28px; background: #fff !important; color: var(--color-accent-dark) !important; min-width: 220px; justify-content: center; }
+.contact-appel-btn:hover { background: var(--color-rose) !important; }
+.contact-appel-lien { margin-top: 18px; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; opacity: .9; }
+@media (min-width: 1024px) { .contact-appel { padding: 56px 48px; } }
+.contact-appel-titre span { white-space: nowrap; }

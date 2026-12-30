@@ -59,10 +59,7 @@
 <section id="manifeste" class="scroll-mt-20 py-24 lg:py-36">
   <div class="conteneur">
     <p class="kicker mb-8 !text-accent">{{ page.apropos_titre|default:"Qui suis-je ?" }}</p>
-    <p class="manifeste !text-accent-dark" data-remplir data-incruster>{{ page.apropos_intro }}</p>
-    <span class="hidden" data-incrustes aria-hidden="true">
-      {% for b in page.domaines %}{% if forloop.first %}{% for s in b.value.specific.sous_pages|slice:":3" %}{% if s.specific.photo %}{% image s.specific.photo fill-320x200-c50 format-webp as ic %}<img class="incruste" src="{{ ic.url }}" width="320" height="200" alt="">{% endif %}{% endfor %}{% endif %}{% endfor %}
-    </span>
+    <p class="manifeste !text-accent-dark" data-remplir>{{ page.apropos_intro }}</p>
     <div class="mt-16 grid items-start gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
       {% if page.photo_parcours %}<div class="lg:col-span-7">
         <div class="overflow-hidden" data-reveal>{% image page.photo_parcours fill-1200x760-c40 format-webp as pp %}<img src="{{ pp.url }}" width="1200" height="760" loading="lazy" alt="{{ page.photo_parcours.title }}" class="aspect-[30/19] w-full scale-110 object-cover" data-parallax></div>

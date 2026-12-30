@@ -12,6 +12,7 @@ from django.core.management.base import BaseCommand
 from wagtail.images.models import Image
 from wagtail.models import Page, Site
 
+from cabinet.textes_legaux import CONFIDENTIALITE, MENTIONS
 from cabinet.models import (
     AboutPage,
     ExpertisesIndexPage,
@@ -580,26 +581,19 @@ class Command(BaseCommand):
         ]
         home.add_child(instance=contact)
 
-        # ---- Pages légales : uniquement des informations fournies par la cliente.
+        # ---- Pages légales : textes fournis par la cliente (cabinet/textes_legaux.py).
         home.add_child(
             instance=LegalPage(
                 title="Mentions légales",
                 slug="mentions-legales",
-                corps=(
-                    "<h2>Éditrice du site</h2>"
-                    "<p>Loren Fadika, avocate au Barreau de Paris.<br>222 rue du Faubourg Saint-Honoré, 75008 Paris.<br>"
-                    "E-mail : loren@fdkconseil.fr. Téléphone : 01 84 16 27 62.</p>"
-                ),
+                corps=MENTIONS,
             )
         )
         home.add_child(
             instance=LegalPage(
-                title="Confidentialité",
+                title="Politique de confidentialité",
                 slug="confidentialite",
-                corps=(
-                    "<p>Les informations transmises par le formulaire de contact servent uniquement à répondre à votre demande.</p>"
-                    "<p>Pour toute question sur vos données : loren@fdkconseil.fr.</p>"
-                ),
+                corps=CONFIDENTIALITE,
             )
         )
         self.stdout.write(self.style.SUCCESS("Site créé : %d pages." % home.get_descendants().count()))
