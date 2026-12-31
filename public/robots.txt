@@ -1,2 +1,2 @@
 User-agent: *
-Sitemap: https://fdkconseil.fr/sitemap.xml
+Sitemap: https://lorenfadikaavocate.fr/sitemap.xml

@@ -36,7 +36,7 @@ Sans serveur, le formulaire de la page Contact ouvre la messagerie du visiteur a
 
 ## Domaine
 
-Le domaine utilisé pour les balises canoniques, Open Graph, `sitemap.xml` et `robots.txt` est `https://fdkconseil.fr` (`lib/site.js` et `public/`).
+Le domaine utilisé pour les balises canoniques, Open Graph, `sitemap.xml` et `robots.txt` est `https://lorenfadikaavocate.fr` (`lib/site.js` et `public/`).
 
 ## Historique
 
